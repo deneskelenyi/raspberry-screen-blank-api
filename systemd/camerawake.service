@@ -1,0 +1,9 @@
+[Unit]
+Description=Raspberry Screen Blank API face watcher (camera wake + control page on :8200)
+After=panelblankd.service
+[Service]
+ExecStart=%h/panelblank/.venv/bin/python %h/panelblank/camera_wake.py --device __DEVICE__ __EXTRA__ --url http://127.0.0.1:8199/wake --lease 120 --cooldown 5
+Restart=on-failure
+RestartSec=3
+[Install]
+WantedBy=default.target

@@ -1,0 +1,8 @@
+[Unit]
+Description=Raspberry Screen Blank API daemon (idle blank + HTTP wake on :8199)
+[Service]
+ExecStart=%h/panelblank/.venv/bin/python %h/panelblank/panelblankd.py --output __OUTPUT__ --port 8199 --idle 120 --lease 120
+Restart=on-failure
+RestartSec=2
+[Install]
+WantedBy=default.target
